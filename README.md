@@ -236,3 +236,28 @@ programs.starship = {
 ```
 
 </details>
+
+### Nushell
+
+<details>
+<summary>Default as a module</summary>
+
+The configured prompt for Nushell is distributed in the form of a module. Copy to your desired location and use it with
+
+```nu
+# [] means "don't import symbols" or "import only environment variables"
+use path/to/yazi-prompt.nu []
+```
+
+Here is a drop-in script for the basic installation:
+
+```nu
+git clone https://github.com/Sonico98/yazi-prompt.sh ./yazi-prompt;
+cp ./yazi-prompt/nushell/yazi-prompt.nu $nu.default-config-dir;
+$'(char newline)use yazi-prompt.nu []' | save --append $nu.config-path;
+rm -rf ./yazi-prompt
+```
+
+The module uses some environment variables to configure it's behaviour: `YAZI_PROMPT_PREFIX` and `YAZI_PROMPT_SUFFIX` for text before and after the prompt respectively.
+
+</details>
